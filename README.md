@@ -19,7 +19,7 @@ It helps users manage debts, track clients, and send reminder messages.
 
 ## 📂 Project Structure
 <pre>
-debt-reminder-app/
+javascript-debt-reminder/
 │── index.html      # Frontend UI
 │── style.css       # UI Styling
 │── script.js       # Frontend logic
