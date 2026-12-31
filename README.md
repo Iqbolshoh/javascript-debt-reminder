@@ -38,7 +38,7 @@ Message is logged in log.txt
 ## ⚙️ Installation
 
  Clone project
-git clone https://github.com/iqbolshoh/debt-reminder-app.git
+git clone https://github.com/iqbolshoh/javascript-debt-reminder.git
 
 ## 🧠 Technologies Used
 <pre>
