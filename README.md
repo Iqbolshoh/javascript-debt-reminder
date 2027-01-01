@@ -1,6 +1,6 @@
 # 💰 DebtPro — JavaScript Debt Reminder
 
-A small dark, glassmorphism dashboard for keeping an eye on who owes you money. 📨 Type a debtor's name, phone number and amount, press **Send Reminder**, and a tiny PHP backend writes the reminder to a log file. The log stands in for a real SMS, so nothing is ever sent.
+A small dark, glassmorphism dashboard for keeping an eye on who owes you money. 📨 Type a debtor's name, phone number and amount, press **Send Reminder**, and a tiny PHP backend checks it and writes the reminder to a log file. All money is in **so'm (UZS)**. The log stands in for a real SMS, so nothing is ever sent.
 
 Plain **HTML, CSS and JavaScript** on the front, one **PHP** file on the back. No framework, no build step, no database. ⚡
 
@@ -9,6 +9,7 @@ Plain **HTML, CSS and JavaScript** on the front, one **PHP** file on the back. N
   <img src="https://img.shields.io/badge/CSS3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
   <img src="https://img.shields.io/badge/JavaScript-%23F7DF1C.svg?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
   <img src="https://img.shields.io/badge/PHP-%23777BB4.svg?style=for-the-badge&logo=php&logoColor=white" alt="PHP">
+  <img src="https://img.shields.io/badge/Currency-UZS-1f6feb.svg?style=for-the-badge" alt="UZS">
   <img src="https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge" alt="MIT License">
 </p>
 
@@ -28,11 +29,16 @@ Plain **HTML, CSS and JavaScript** on the front, one **PHP** file on the back. N
 ## ✨ Features
 
 - 📊 **Overview bar** with four figures: total debtors, pending, recovered and success rate (demo numbers).
-- ➕ **Add New Debt form** for the debtor's name, phone number and amount.
-- 📨 **Send Reminder** posts the form to `send.php` with `fetch()` and shows the server's answer under the button.
-- ⚠️ **Server-side check:** an empty field is rejected with *"Please fill all fields"*.
-- 📝 **Simulated SMS:** every reminder is appended to a log file as `To: <phone> | ⚠️ Reminder: …`.
-- 📋 **Debt list** with sample debtors and a **Pending** / **Paid** status pill.
+- ➕ **Add New Debt form** for the debtor's name, phone number and amount in söm.
+- 📨 **Send Reminder** posts the form to `send.php` with `fetch()` and shows the answer in green or red under the button.
+- ⚠️ **Validation on both sides:** empty fields, a bad phone number or an amount under 1 000 söm are rejected with a clear message.
+- 📝 **Simulated SMS:** every reminder is appended to `storage/reminders.log.php`, a log file that a browser cannot read.
+- 📋 **Debt list** with sample debtors and a **Pending** / **Paid** status pill; a sent reminder appears at the top as Pending.
+- 🔎 **Filter** button cycles All → Pending → Paid.
+- 📤 **Export** downloads the list as `debts.csv`.
+- 💵 **Amounts in so'm** with space thousands separators, e.g. `1 500 000 söm`.
+- 🔒 **Safe rendering:** names and phone numbers are shown as text, typed HTML never runs.
+- 📱 **Responsive** from 390 px phones to wide desktops.
 - 🌌 **Glassmorphism look:** blurred glowing background, translucent cards, gradient buttons.
 - 🧱 **Footer** with links and a small system status block.
 
@@ -48,9 +54,13 @@ Plain **HTML, CSS and JavaScript** on the front, one **PHP** file on the back. N
 | :---: | :---: |
 | ![Form filled in](./screenshots/desktop-form-filled.webp) | ![Reminder sent](./screenshots/desktop-reminder-sent.webp) |
 
-| Empty form sent |
+| Empty form sent | Wrong phone number |
+| :---: | :---: |
+| ![Validation error](./screenshots/desktop-validation-error.webp) | ![Invalid phone](./screenshots/desktop-invalid-phone.webp) |
+
+| Filter: Pending |
 | :---: |
-| ![Validation error](./screenshots/desktop-validation-error.webp) |
+| ![Filter pending](./screenshots/desktop-filter-pending.webp) |
 
 ### 📱 Tablet and mobile
 
@@ -62,9 +72,10 @@ Plain **HTML, CSS and JavaScript** on the front, one **PHP** file on the back. N
 
 1. 👤 Type the debtor's name.
 2. 📞 Type their phone number, for example `+998 90 123 45 67`.
-3. 💵 Type the amount they owe.
+3. 💵 Type the amount they owe in söm, for example `1500000`.
 4. 📨 Press **Send Reminder**.
-5. ✅ The answer from `send.php` appears under the button, and a new line is added to the log.
+5. ✅ The answer from `send.php` appears under the button, the debtor is added to the list, and a new line is added to the log.
+6. 🔎 Use **Filter** to see only pending or paid debts, and **Export** to save the list as CSV.
 
 ## 🚀 Getting Started
 
@@ -78,7 +89,7 @@ php -S 127.0.0.1:8000
 
 Then open <http://127.0.0.1:8000> in your browser. 🎉
 
-Apache or nginx with PHP works too: copy the folder into your web root. The web server user must be allowed to write the log file.
+Apache or nginx with PHP works too: copy the folder into your web root. The web server user must be allowed to write to `storage/`. On Apache, `storage/.htaccess` also blocks direct access.
 
 ## 🗂 Structure
 
@@ -86,14 +97,15 @@ Apache or nginx with PHP works too: copy the folder into your web root. The web 
 javascript-debt-reminder/
 ├── index.html      # 🧱 dashboard markup: header, overview bar, form, debt list, footer
 ├── style.css       # 🎨 glassmorphism styles and the responsive rules
-├── script.js       # ⚙️ sendData(): posts the form to send.php and shows the answer
-├── send.php        # 🐘 checks the fields and logs the reminder
+├── script.js       # ⚙️ form submit, new list rows, filter, CSV export
+├── send.php        # 🐘 validates the fields and logs the reminder, answers in JSON
+├── storage/        # 🗄 reminders.log.php is written here (git-ignored)
 ├── screenshots/    # 📸 images used in this README
 ├── LICENSE         # 📄 MIT
 └── README.md
 ```
 
-`send.php` creates `log.txt` on the first reminder. It is listed in `.gitignore`.
+`send.php` creates `storage/reminders.log.php` on the first reminder. Its first line is `<?php http_response_code(404); __halt_compiler();`, so opening it in a browser shows nothing; read it on the server with `cat`.
 
 ## 🛠 Tech Stack
 

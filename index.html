@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DebtPro — JavaScript Debt Reminder</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -16,44 +17,42 @@
 
   <!-- CENTER -->
   <nav class="menu">
-    <a href="#" class="active">Overview</a>
-    <a href="#">Debts</a>
-    <a href="#">Payments</a>
-    <a href="#">Reports</a>
-    <a href="#">Settings</a>
+    <a href="#overview" class="active">Overview</a>
+    <a href="#new-debt">Add Debt</a>
+    <a href="#debts">Debts</a>
   </nav>
 
   <!-- RIGHT -->
   <div class="right">
 
-    <div class="status">
+    <div class="status online">
       <span class="dot"></span>
       Online
     </div>
 
-    <button class="btn ghost">Export</button>
-    <button class="btn primary">+ New Debt</button>
+    <button type="button" class="btn ghost" id="export-btn">Export</button>
+    <button type="button" class="btn primary" id="new-debt-btn">+ New Debt</button>
 
   </div>
 
 </header>
 
 <!-- MINI DASH INFO BAR -->
-<section class="infobar">
+<section class="infobar" id="overview">
 
   <div class="info">
     <span>Total Debtors</span>
-    <h3>1,284</h3>
+    <h3>1 284</h3>
   </div>
 
   <div class="info">
     <span>Pending</span>
-    <h3>$42,500</h3>
+    <h3>545 000 000 söm</h3>
   </div>
 
   <div class="info">
     <span>Recovered</span>
-    <h3>$96,200</h3>
+    <h3>1 230 000 000 söm</h3>
   </div>
 
   <div class="info highlight">
@@ -68,65 +67,65 @@
 <main class="section">
 
   <!-- ADD DEBT FORM -->
-  <div class="card form-card">
+  <form class="card form-card" id="new-debt" novalidate>
 
     <h2>➕ Add New Debt</h2>
     <p class="hint">Create a new reminder entry</p>
 
-    <input type="text" id="name" placeholder="Debtor name">
-    <input type="text" id="phone" placeholder="Phone number (+998...)">
-    <input type="number" id="amount" placeholder="Debt amount ($)">
+    <input type="text" id="name" name="name" placeholder="Debtor name" maxlength="80" autocomplete="off" aria-label="Debtor name">
+    <input type="tel" id="phone" name="phone" placeholder="Phone number (+998...)" maxlength="20" autocomplete="off" aria-label="Phone number">
+    <input type="number" id="amount" name="amount" placeholder="Debt amount (söm)" min="1000" step="1000" aria-label="Debt amount in söm">
 
-    <button onclick="sendData()">Send Reminder</button>
+    <button type="submit">Send Reminder</button>
 
-    <div id="result"></div>
+    <div id="result" role="status" aria-live="polite"></div>
 
-  </div>
+  </form>
 
   <!-- DEBT LIST -->
-  <div class="card list-card">
+  <div class="card list-card" id="debts">
 
     <div class="list-header">
       <h2>📋 Debt List</h2>
-      <button class="small-btn">Filter</button>
+      <button type="button" class="small-btn" id="filter-btn">Filter: All</button>
     </div>
 
     <div class="debt-list">
 
-      <div class="item">
+      <div class="item" data-status="pending">
         <div>
           <h4>Ali Valiyev</h4>
           <span>+998 90 123 45 67</span>
         </div>
-        <div class="amount">$120</div>
+        <div class="amount">1 500 000 söm</div>
         <div class="status pending">Pending</div>
       </div>
 
-      <div class="item">
+      <div class="item" data-status="paid">
         <div>
-          <h4>John Doe</h4>
-          <span>+1 202 555 0198</span>
+          <h4>Dilnoza Rahimova</h4>
+          <span>+998 93 456 78 90</span>
         </div>
-        <div class="amount">$340</div>
+        <div class="amount">4 350 000 söm</div>
         <div class="status paid">Paid</div>
       </div>
 
-      <div class="item">
+      <div class="item" data-status="pending">
         <div>
-          <h4>Sarah Smith</h4>
-          <span>+44 7700 900123</span>
+          <h4>Sardor Tursunov</h4>
+          <span>+998 97 222 33 44</span>
         </div>
-        <div class="amount">$89</div>
+        <div class="amount">1 150 000 söm</div>
         <div class="status pending">Pending</div>
       </div>
 
     </div>
 
+    <p class="empty-list" hidden>No debts match this filter.</p>
+
   </div>
 
 </main>
-
-<script src="script.js"></script>
 
 <footer class="footer">
 
@@ -141,18 +140,16 @@
     <!-- LINKS -->
     <div class="f-box">
       <h4>Product</h4>
-      <a href="#">Dashboard</a>
-      <a href="#">Debts</a>
-      <a href="#">Reports</a>
-      <a href="#">Analytics</a>
+      <a href="#overview">Dashboard</a>
+      <a href="#new-debt">Add Debt</a>
+      <a href="#debts">Debts</a>
     </div>
 
     <div class="f-box">
-      <h4>Company</h4>
-      <a href="#">About</a>
-      <a href="#">Careers</a>
-      <a href="#">Contact</a>
-      <a href="#">Blog</a>
+      <h4>Developer</h4>
+      <a href="https://iqbolshoh.uz" target="_blank" rel="noopener">Website</a>
+      <a href="https://github.com/iqbolshoh" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://t.me/+998997799333" target="_blank" rel="noopener">Telegram</a>
     </div>
 
     <div class="f-box">
@@ -161,10 +158,10 @@
         <span class="dot"></span> API Online
       </div>
       <div class="status-line">
-        <span class="dot green"></span> SMS Service Active
+        <span class="dot green"></span> SMS: simulated (log file)
       </div>
       <div class="status-line">
-        <span class="dot"></span> Database Stable
+        <span class="dot"></span> No database needed
       </div>
     </div>
 
@@ -175,5 +172,7 @@
   </div>
 
 </footer>
+
+<script src="script.js"></script>
 </body>
 </html>

@@ -7,14 +7,24 @@
 
 body {
   background: #0b1020;
-  overflow: hidden;
+  color: #e5e7eb;
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 /* glowing background */
 .bg {
-  position: absolute;
-  width: 100%;
-  height: 100%;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background:
     radial-gradient(circle at 20% 30%, #4f46e5, transparent 40%),
     radial-gradient(circle at 80% 40%, #06b6d4, transparent 40%),
@@ -30,7 +40,6 @@ body {
 }
 
 .card {
-  width: 320px;
   padding: 25px;
   border-radius: 20px;
   background: rgba(255,255,255,0.07);
@@ -603,5 +612,102 @@ button {
 @media (max-width: 500px) {
   .footer-grid {
     grid-template-columns: 1fr;
+  }
+}
+/* FIXES: form states, buttons that must not stretch, small screens */
+.form-card {
+  scroll-margin-top: 20px;
+}
+
+.list-card {
+  text-align: left;
+  min-width: 0;
+}
+
+.btn,
+.small-btn {
+  width: auto;
+  margin-top: 0;
+  white-space: nowrap;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+#result.ok {
+  color: #86efac;
+}
+
+#result.error {
+  color: #fca5a5;
+}
+
+.empty-list {
+  margin-top: 15px;
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+.item {
+  gap: 12px;
+}
+
+.item > div:first-child {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.amount {
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .topbar {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .menu {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .infobar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .topbar {
+    margin: 12px;
+  }
+
+  .right .online {
+    display: none;
+  }
+
+  .infobar {
+    margin: 12px;
+    gap: 10px;
+  }
+
+  .info h3 {
+    font-size: 15px;
+  }
+
+  .section {
+    padding: 12px;
+  }
+
+  .item {
+    flex-wrap: wrap;
+  }
+
+  .item > div:first-child {
+    flex-basis: 100%;
   }
 }
