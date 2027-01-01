@@ -1,4 +1,4 @@
-# 💰 Debt Reminder System
+# 💰 DebtPro — JavaScript Debt Reminder
 
 A small dark, glassmorphism dashboard for keeping an eye on who owes you money. 📨 Type a debtor's name, phone number and amount, press **Send Reminder**, and a tiny PHP backend writes the reminder to a log file. The log stands in for a real SMS, so nothing is ever sent.
 
