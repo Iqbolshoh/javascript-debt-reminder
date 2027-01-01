@@ -1,0 +1,5 @@
+log.txt
+storage/*.log
+.DS_Store
+.idea/
+.vscode/
