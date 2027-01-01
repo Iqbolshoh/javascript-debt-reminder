@@ -1,6 +1,6 @@
 # 💰 DebtPro — JavaScript Debt Reminder
 
-A small dark, glassmorphism dashboard for keeping an eye on who owes you money. 📨 Type a debtor's name, phone number and amount, press **Send Reminder**, and a tiny PHP backend checks it and writes the reminder to a log file. All money is in **so'm (UZS)**. The log stands in for a real SMS, so nothing is ever sent.
+A small dark, glassmorphism dashboard for keeping an eye on who owes you money. 📨 Type a debtor's name, phone number and amount, press **Send Reminder**, and a tiny PHP backend checks it and writes the reminder to a log file. All money is in **söm (UZS)**. The log stands in for a real SMS, so nothing is ever sent.
 
 Plain **HTML, CSS and JavaScript** on the front, one **PHP** file on the back. No framework, no build step, no database. ⚡
 
@@ -36,7 +36,7 @@ Plain **HTML, CSS and JavaScript** on the front, one **PHP** file on the back. N
 - 📋 **Debt list** with sample debtors and a **Pending** / **Paid** status pill; a sent reminder appears at the top as Pending.
 - 🔎 **Filter** button cycles All → Pending → Paid.
 - 📤 **Export** downloads the list as `debts.csv`.
-- 💵 **Amounts in so'm** with space thousands separators, e.g. `1 500 000 söm`.
+- 💵 **Amounts in söm** with space thousands separators, e.g. `1 500 000 söm`.
 - 🔒 **Safe rendering:** names and phone numbers are shown as text, typed HTML never runs.
 - 📱 **Responsive** from 390 px phones to wide desktops.
 - 🌌 **Glassmorphism look:** blurred glowing background, translucent cards, gradient buttons.
