@@ -514,7 +514,7 @@ button {
   backdrop-filter: blur(15px);
 
   border-top: 1px solid rgba(255,255,255,0.08);
-  color: #e5e7eb; /* 👈 text visible */
+  color: #e5e7eb; /* readable text */
 }
 
 /* GRID */
@@ -540,14 +540,14 @@ button {
 .f-box p {
   font-size: 13px;
   line-height: 1.6;
-  opacity: 0.85; /* 👈 ko‘rinadigan qilindi */
+  opacity: 0.85; /* made easier to read */
 }
 
 /* LINKS */
 .f-box a {
   display: block;
   text-decoration: none;
-  color: #cbd5e1; /* 👈 ochroq kulrang */
+  color: #cbd5e1; /* light grey */
   font-size: 13px;
   margin-bottom: 6px;
   transition: 0.3s;
@@ -590,7 +590,7 @@ button {
 
   border-top: 1px solid rgba(255,255,255,0.08);
   font-size: 12px;
-  color: #94a3b8; /* 👈 readable */
+  color: #94a3b8; /* readable */
 }
 
 /* RESPONSIVE */
